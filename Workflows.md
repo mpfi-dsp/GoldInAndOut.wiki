@@ -7,7 +7,7 @@ For more info: https://www.cryptologie.net/article/331/how-does-the-mersennes-tw
 
 ## Nearest Neighbor Distance
 
-We are finding the nearest neighbor distance using primarily the below function:
+Finds the nearest neighbor distance between gold particles. We are finding the nearest neighbor distance using primarily the below function:
 
 ```python
         def nnd(coords):
@@ -36,15 +36,19 @@ Broken down, we are iterating through the list of coordinates (where each coordi
 
 ## Ward Hierarchical Clustering
 
-The primary clustering implementation we are using is a form of agglomerative clustering within the "sci-kit learn" python package. We are using "ward" linkage, which minimizes the variance of the clusters being merged. The "affinity" or metric we're using to calculate said linkage is again Euclidian. There are two ways GoldInAndOut can calculate clusters: set number and distance threshold. By default and for most cases we use distance threshold, which means particles are sorted into as many clusters as necessary based on if any part of the radius extending from the centroid of the particle overlaps with any other particle. We use the distance threshold as the radius used to determine cluster area. To determine if any part of the circle surrounding the centroid of the coordinate overlaps with other coordinates (thereby forming a cluster), we use twice the distance threshold as the radius for agglomerative clustering. This can be simplified to say that if the centroid of any coordinate is within the radius equal to twice the distance threshold extending from another coordinate, then those coordinates belong to the same cluster.
+Clusters gold particles into groups. The primary clustering implementation we are using is a form of agglomerative clustering within the "sci-kit learn" python package. We are using "ward" linkage, which minimizes the variance of the clusters being merged. The "affinity" or metric we're using to calculate said linkage is again Euclidian. There are two ways GoldInAndOut can calculate clusters: set number and distance threshold. By default and for most cases we use distance threshold, which means particles are sorted into as many clusters as necessary based on if any part of the radius extending from the centroid of the particle overlaps with any other particle. We use the distance threshold as the radius used to determine cluster area. To determine if any part of the circle surrounding the centroid of the coordinate overlaps with other coordinates (thereby forming a cluster), we use twice the distance threshold as the radius for agglomerative clustering. This can be simplified to say that if the centroid of any coordinate is within the radius equal to twice the distance threshold extending from another coordinate, then those coordinates belong to the same cluster.
 
 
 ## Nearest Neighbor Distance Between Clusters
 
-Our methodology for finding the nearest neighbor distance between clusters is very simply a combination of the previous two workflows. We find the centroid of each cluster by finding the summation of all X and Y coordinate values in the cluster and dividing by the size of the cluster. We then perform the same nearest neighbor distance analysis as before on all clusters that meet the set threshold for cluster size (by default, 3 particles are necessary to be considered a "cluster"). 
+Finds the nearest neighbor distance between clusters. Our methodology for finding the nearest neighbor distance between clusters is very simply a combination of the previous two workflows. We find the centroid of each cluster by finding the summation of all X and Y coordinate values in the cluster and dividing by the size of the cluster. We then perform the same nearest neighbor distance analysis as before on all clusters that meet the set threshold for cluster size (by default, 3 particles are necessary to be considered a "cluster"). 
 
 
 ## Gold Rippler 
 
+Separate spine masks as individual components, grow components until they contain X gold particles, calculate Spine Correlated Particles Per P-face Area (SC3PA) (% of gold particles within spine masks) / (% of total area of p-face taken up by spine masks).  Requires lighthouse population."
+
 
 ## Starfish Nearest Neighbor Distance
+
+Finds the nearest neighbor distance between two different populations (the main csv and a separate lighthouse population). 
