@@ -33,3 +33,7 @@ We are finding the nearest neighbor distance using primarily the below function:
 ```
 Broken down, we are iterating through the list of coordinates (where each coordinate is an X, Y pairing representing the location of a gold particle). For each coordinate, we then iterate through the list again to find the closest particle (the nearest neighbor) by comparing the Euclidian distance and determining which is the smallest. 
 
+
+## Ward Hierarchical Clustering
+
+The primary clustering implementation we are using is a form of agglomerative clustering that comes with the sci-kit learn python package. We are using "ward" linkage, which minimizes the variance of the clusters being merged. The "affinity" or metric we're using to calculate said linkage is again Euclidian. There are two ways GoldInAndOut can calculate clusters: set number and distance threshold. By default and for most cases we use distance threshold, which means particles are sorted into as many clusters as necessary based on if any part of the radius extending from the centroid of the particle overlaps with any other particle. We use the distance threshold to determine twice the set distance threshold 
