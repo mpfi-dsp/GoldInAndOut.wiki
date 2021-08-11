@@ -1,4 +1,4 @@
-## Random particle generation
+## Random Particle Generation
 
 We are generating pseudo-random sample immunogold particles using the python `random.randint` function, which creates a random float (AKA double, decimal) in the range `[0.0, 1.0)` and is itself based on the widely used deterministic "Mersenne Twister." Our code takes in the boundaries of the image mask (which keeps the random particles within the specified area where coordinates should be found), and creates pseudo-random integer coordinates inside the range. 
 
@@ -36,4 +36,9 @@ Broken down, we are iterating through the list of coordinates (where each coordi
 
 ## Ward Hierarchical Clustering
 
-The primary clustering implementation we are using is a form of agglomerative clustering that comes with the sci-kit learn python package. We are using "ward" linkage, which minimizes the variance of the clusters being merged. The "affinity" or metric we're using to calculate said linkage is again Euclidian. There are two ways GoldInAndOut can calculate clusters: set number and distance threshold. By default and for most cases we use distance threshold, which means particles are sorted into as many clusters as necessary based on if any part of the radius extending from the centroid of the particle overlaps with any other particle. We use the distance threshold as the radius used to determine cluster area. To determine if any part of the circle surrounding the centroid of the coordinate overlaps with other coordinates (thereby forming a cluster), we use twice the distance threshold as the radius for agglomerative clustering. This can be simplified to say that if the centroid of any coordinate is within the radius equal to twice the distance threshold extending from another coordinate, then those coordinates belong to the same cluster.
+The primary clustering implementation we are using is a form of agglomerative clustering within the "sci-kit learn" python package. We are using "ward" linkage, which minimizes the variance of the clusters being merged. The "affinity" or metric we're using to calculate said linkage is again Euclidian. There are two ways GoldInAndOut can calculate clusters: set number and distance threshold. By default and for most cases we use distance threshold, which means particles are sorted into as many clusters as necessary based on if any part of the radius extending from the centroid of the particle overlaps with any other particle. We use the distance threshold as the radius used to determine cluster area. To determine if any part of the circle surrounding the centroid of the coordinate overlaps with other coordinates (thereby forming a cluster), we use twice the distance threshold as the radius for agglomerative clustering. This can be simplified to say that if the centroid of any coordinate is within the radius equal to twice the distance threshold extending from another coordinate, then those coordinates belong to the same cluster.
+
+
+## Nearest Neighbor Distance Between Clusters
+
+Our methodology for finding the nearest neighbor distance between clusters is very simply a combination of the previous two workflows. 
