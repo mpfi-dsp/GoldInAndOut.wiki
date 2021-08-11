@@ -41,4 +41,10 @@ The primary clustering implementation we are using is a form of agglomerative cl
 
 ## Nearest Neighbor Distance Between Clusters
 
-Our methodology for finding the nearest neighbor distance between clusters is very simply a combination of the previous two workflows. 
+Our methodology for finding the nearest neighbor distance between clusters is very simply a combination of the previous two workflows. We find the centroid of each cluster by finding the summation of all X and Y coordinate values in the cluster and dividing by the size of the cluster. We then perform the same nearest neighbor distance analysis as before on all clusters that meet the set threshold for cluster size (by default, 3 particles are necessary to be considered a "cluster"). 
+
+
+## Gold Rippler 
+
+
+## Starfish Nearest Neighbor Distance
