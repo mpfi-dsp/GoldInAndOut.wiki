@@ -1,6 +1,6 @@
 ## Random Particle Generation
 
-We are generating pseudo-random sample immunogold particles using the python `random.randint` function, which creates a random float (AKA double, decimal) in the range `[0.0, 1.0)` and is itself based on the widely used deterministic "Mersenne Twister." Our code takes in the boundaries of the image mask (which keeps the random particles within the specified area where coordinates should be found), and creates pseudo-random integer coordinates inside the range. 
+Creates a set of random gold particles for comparison against the real data. Can generate either a set X coordinates or as many as are in the real csv by default. We are generating pseudo-random sample immunogold particles using the python `random.randint` function, which creates a random float (AKA double, decimal) in the range `[0.0, 1.0)` and is itself based on the widely used deterministic "Mersenne Twister." Our code takes in the boundaries of the image mask (which keeps the random particles within the specified area where coordinates should be found), and creates pseudo-random integer coordinates inside the range. 
 
 For more info: https://www.cryptologie.net/article/331/how-does-the-mersennes-twister-work/ 
 
@@ -46,7 +46,7 @@ Finds the nearest neighbor distance between clusters. Our methodology for findin
 
 ## Gold Rippler 
 
-Separate spine masks as individual components, grow components until they contain X gold particles, calculate Spine Correlated Particles Per P-face Area (SC3PA) (% of gold particles within spine masks) / (% of total area of p-face taken up by spine masks).  Requires lighthouse population."
+Separates spine masks as individual components, grows those components until they contain X gold particles, calculates Spine Correlated Particles Per P-face Area (SC3PA) (% of gold particles within spine masks) / (% of total area of p-face taken up by spine masks) between the main csv and a given lighthouse population.
 
 
 ## Starfish Nearest Neighbor Distance
