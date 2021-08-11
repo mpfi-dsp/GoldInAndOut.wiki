@@ -51,4 +51,4 @@ Separates spine masks as individual components, grows those components until the
 
 ## Starfish Nearest Neighbor Distance
 
-Finds the nearest neighbor distance between two different populations (the main csv and a separate lighthouse population). 
+Finds the nearest neighbor distance between two different populations (the main csv and a separate lighthouse population). Using the 
